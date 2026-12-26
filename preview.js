@@ -49,11 +49,11 @@ $$('[data-framer-name="FAQ Row"] button').forEach(button=>button.addEventListene
 }));
 
 const feeButtons=$$('[aria-label="Выберите направление"] button');
-const psychology=[['Индивидуальная консультация','Онлайн · для взрослых'],['Первая встреча — бесплатно','Знакомство и обсуждение запроса'],['Пакет 10 сессий','10 индивидуальных встреч'],['Поддержка при СДВГ','Формат обсуждается индивидуально'],['Поддержка в чате','В течение дня вы задаёте вопросы, я отвечаю в чате']];
+const psychology=[['Первая встреча','Знакомство и обсуждение запроса'],['Индивидуальная консультация','Онлайн · для взрослых'],['Пакет 10 сессий','Экономия 30%'],['Поддержка при СДВГ','Формат обсуждается индивидуально'],['Поддержка в чате','В течение дня вы задаёте вопросы, я отвечаю в чате']];
 const coaching=[['Индивидуальный коучинг','Онлайн · для взрослых'],['Знакомство с запросом','Цели, ожидания и формат работы'],['Работа над целью','Шаги и решения, которые подходят вам'],['Условия встреч','Стоимость и длительность уточним лично']];
 feeButtons.forEach((button,index)=>button.addEventListener('click',()=>{
  feeButtons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));b.style.background=i===index?'rgb(63, 94, 92)':'transparent';b.style.color=i===index?'rgb(251, 248, 243)':'rgb(30, 27, 24)'});
- $$('[data-fee-row]').forEach((row,i)=>{const entry=(index?coaching:psychology)[i];row.style.display=entry?'flex':'none';if(!entry)return;const spans=$$('span',row).filter(s=>!s.children.length);spans[0].textContent=entry[0];spans[1].textContent=entry[1];spans[2].textContent=index?(/Знакомство/.test(entry[0])?'Бесплатно':'По запросу'):['3 000 ₽','Бесплатно','20 000 ₽','3 000 ₽','По запросу'][i]});if(!reduced){const table=$('#fees ul');table?.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}
+ $$('[data-fee-row]').forEach((row,i)=>{const entry=(index?coaching:psychology)[i];row.style.display=entry?'flex':'none';if(!entry)return;const spans=$$('span',row).filter(s=>!s.children.length);spans[0].textContent=entry[0];spans[1].textContent=entry[1];spans[2].textContent=index?(/Знакомство/.test(entry[0])?'Бесплатно':'По запросу'):['Бесплатно','3 000 ₽','20 000 ₽','3 000 ₽','4 000 ₽ / неделя'][i]});if(!reduced){const table=$('#fees ul');table?.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}
 }));
 
 // Accessible mobile navigation, kept behind the template's existing menu button.
@@ -62,7 +62,7 @@ $$('[data-framer-name="Menu Button"]').forEach(b=>{b.setAttribute('aria-label','
 
 const details=document.createElement('dialog');details.className='preview-dialog';details.setAttribute('aria-labelledby','detail-title');document.body.append(details);
 function showDetail(title,text,label='Подробнее',contact=true){
- if(details.open)details.close();details.classList.remove('certificate-dialog');details.replaceChildren();const close=document.createElement('button');close.className='close';close.setAttribute('aria-label','Закрыть');close.textContent='×';close.addEventListener('click',()=>details.close());details.append(close);
+ if(details.open)details.close();details.style.removeProperty('width');details.classList.remove('certificate-dialog');details.replaceChildren();const close=document.createElement('button');close.className='close';close.setAttribute('aria-label','Закрыть');close.textContent='×';close.addEventListener('click',()=>details.close());details.append(close);
  const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent=label;details.append(eyebrow);
  const h=document.createElement('h2');h.id='detail-title';h.textContent=title;details.append(h);
  text.forEach(t=>{const p=document.createElement('p');p.textContent=t;details.append(p)});
@@ -85,6 +85,13 @@ const articles=[
 $$('#journal a').filter(a=>a.querySelector('h3')).forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();showDetail(...articles[i],'Заметки',false)}));
 const allNotes=$$('#journal a').find(a=>a.textContent.trim()==='Все заметки');
 allNotes?.addEventListener('click',e=>{e.preventDefault();showDetail('Заметки о себе',[],'Статьи',false);articles.forEach(article=>{const b=document.createElement('button');b.type='button';b.className='note-choice';b.textContent=article[0];b.addEventListener('click',()=>{details.close();showDetail(...article,'Заметки',false)});details.append(b)})});
+function fitCertificate(){
+ if(!details.classList.contains('certificate-dialog'))return;
+ const img=$('.certificate-full',details);
+ if(innerWidth<810){details.style.removeProperty('width');return}
+ if(img?.naturalWidth&&img.naturalHeight){const photoWidth=Math.min(1064,innerWidth-88,innerHeight*.62*img.naturalWidth/img.naturalHeight);details.style.width=Math.ceil(photoWidth+56)+'px'}
+}
+addEventListener('resize',fitCertificate);
 $$('#education a').filter(a=>a.querySelector('h3')).forEach(a=>{
  const certificate=a.dataset.certificateSrc;
  if(!certificate)a.href='#education';
@@ -93,7 +100,7 @@ $$('#education a').filter(a=>a.querySelector('h3')).forEach(a=>{
   if(certificate){
    showDetail($('h3',a).textContent,[],'Образование',false);
    details.classList.add('certificate-dialog');
-   const image=document.createElement('img');image.src=certificate;image.alt=$('img',a).alt;image.className='certificate-full';details.append(image);
+   const image=document.createElement('img');image.src=certificate;image.alt=$('img',a).alt;image.className='certificate-full';image.addEventListener('load',fitCertificate);details.append(image);if(image.complete)fitCertificate();
   }else{
    showDetail($('h3',a).textContent,['Регулярные супервизии и личная терапия — часть моей профессиональной практики. Более 100 часов.'],'Профессиональная поддержка',false);
   }
