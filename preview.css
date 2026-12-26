@@ -44,3 +44,8 @@ footer [data-framer-name="Footer Bottom"]{height:auto!important;min-height:0!imp
 @media(max-width:809px){#first-session h2{font-size:clamp(29px,7vw,42px)!important;--framer-font-size:clamp(29px,7vw,42px)!important;line-height:1.12!important}#first-session [data-framer-name="Header"]>div{max-width:100%!important;min-width:0!important}footer [data-framer-name="Footer Inner"]{gap:30px!important;padding-bottom:28px!important}.footer-wordmark{font-size:clamp(40px,11vw,86px)}footer [data-framer-name="Footer Bottom"]{flex-direction:column!important;align-items:flex-start!important}#fees [data-fee-row]>span:last-child{font-size:21px!important}}
 @media(max-width:560px){#principles [data-framer-name^="Words Row"]{grid-template-columns:minmax(0,1fr)!important}#principles [data-framer-name="Word Card"]{min-height:170px!important}#principles [data-framer-name="Inner"]{gap:18px!important}#fees [data-fee-row]{align-items:flex-start!important}#fees [data-fee-row]>span:last-child{font-size:19px!important}}
 @media(prefers-reduced-motion:reduce){#quote{clip-path:none!important;-webkit-clip-path:none!important}#quote [data-framer-name="Photo"]{animation:none!important}}
+
+#first-session [data-framer-name="Header"]{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:40px!important;align-items:end!important}
+#first-session [data-framer-name="Header"]>div{width:100%!important;min-width:0!important;max-width:100%!important}
+#first-session [data-framer-name="Title"]>div{max-width:100%!important;min-width:0!important}
+@media(max-width:1199px){#first-session [data-framer-name="Header"]{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}}

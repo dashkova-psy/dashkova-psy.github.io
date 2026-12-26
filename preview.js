@@ -28,9 +28,9 @@ if(stepsRoot){
 }
 const quote=$('#quote'),quoteRope=$('#quote [data-framer-name="Rope Line"] path');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));let ticking=false;
- if(quote){const rect=quote.getBoundingClientRect();const p=reduced?1:clamp((innerHeight*.95-rect.top)/(innerHeight*.8));const clip=`ellipse(${60+90*p}% ${28+172*p}% at 50% ${104-54*p}%)`;quote.style.clipPath=clip;quote.style.webkitClipPath=clip;if(quoteRope){quoteRope.style.strokeDasharray='1 1';quoteRope.style.strokeDashoffset=String(1-p)}}
 function scrollMotion(){
  ticking=false;
+ if(quote){const rect=quote.getBoundingClientRect();const p=reduced?1:clamp((innerHeight*.95-rect.top)/(innerHeight*.8));const clip=`ellipse(${60+90*p}% ${28+172*p}% at 50% ${104-54*p}%)`;quote.style.clipPath=clip;quote.style.webkitClipPath=clip;if(quoteRope){quoteRope.style.strokeDasharray='1 1';quoteRope.style.strokeDashoffset=String(1-p)}}
  if(switchRoot&&switchFirst&&switchSecond){
   const rect=switchRoot.getBoundingClientRect();const progress=clamp(-rect.top/(rect.height-innerHeight));const cross=clamp((progress-.25)/.28);
   switchFirst.style.opacity=String(1-cross);switchFirst.style.transform=`translateY(${-18*cross}px)`;
