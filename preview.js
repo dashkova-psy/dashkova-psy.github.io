@@ -26,7 +26,9 @@ if(stepsRoot){
  stepDots=$$('span[style*="height:2px"]',stepsRoot);
  stepRoll=$('span[style*="flex-direction:column"]',stepsRoot);if(stepRoll)stepRoll.style.transition='transform .8s cubic-bezier(.22,1,.36,1)';
 }
+const quote=$('#quote'),quoteRope=$('#quote [data-framer-name="Rope Line"] path');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));let ticking=false;
+ if(quote){const rect=quote.getBoundingClientRect();const p=reduced?1:clamp((innerHeight*.95-rect.top)/(innerHeight*.8));const clip=`ellipse(${60+90*p}% ${28+172*p}% at 50% ${104-54*p}%)`;quote.style.clipPath=clip;quote.style.webkitClipPath=clip;if(quoteRope){quoteRope.style.strokeDasharray='1 1';quoteRope.style.strokeDashoffset=String(1-p)}}
 function scrollMotion(){
  ticking=false;
  if(switchRoot&&switchFirst&&switchSecond){
@@ -47,11 +49,11 @@ $$('[data-framer-name="FAQ Row"] button').forEach(button=>button.addEventListene
 }));
 
 const feeButtons=$$('[aria-label="Выберите направление"] button');
-const psychology=[['Индивидуальная консультация','Онлайн · для взрослых'],['Первая встреча — бесплатно','Знакомство и обсуждение запроса'],['Регулярная работа','Ритм встреч подбираем вместе'],['Поддержка при СДВГ','Формат обсуждается индивидуально'],['Поддержка в чате','В течение дня вы задаёте вопросы, я отвечаю в чате']];
+const psychology=[['Индивидуальная консультация','Онлайн · для взрослых'],['Первая встреча — бесплатно','Знакомство и обсуждение запроса'],['Пакет 10 сессий','10 индивидуальных встреч'],['Поддержка при СДВГ','Формат обсуждается индивидуально'],['Поддержка в чате','В течение дня вы задаёте вопросы, я отвечаю в чате']];
 const coaching=[['Индивидуальный коучинг','Онлайн · для взрослых'],['Знакомство с запросом','Цели, ожидания и формат работы'],['Работа над целью','Шаги и решения, которые подходят вам'],['Условия встреч','Стоимость и длительность уточним лично']];
 feeButtons.forEach((button,index)=>button.addEventListener('click',()=>{
  feeButtons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===index));b.style.background=i===index?'rgb(63, 94, 92)':'transparent';b.style.color=i===index?'rgb(251, 248, 243)':'rgb(30, 27, 24)'});
- $$('[data-fee-row]').forEach((row,i)=>{const entry=(index?coaching:psychology)[i];row.style.display=entry?'flex':'none';if(!entry)return;const spans=$$('span',row).filter(s=>!s.children.length);spans[0].textContent=entry[0];spans[1].textContent=entry[1];spans[2].textContent=/Первая встреча|Знакомство/.test(entry[0])?'Бесплатно':'По запросу'});if(!reduced){const table=$('#fees ul');table?.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}
+ $$('[data-fee-row]').forEach((row,i)=>{const entry=(index?coaching:psychology)[i];row.style.display=entry?'flex':'none';if(!entry)return;const spans=$$('span',row).filter(s=>!s.children.length);spans[0].textContent=entry[0];spans[1].textContent=entry[1];spans[2].textContent=index?(/Знакомство/.test(entry[0])?'Бесплатно':'По запросу'):['3 000 ₽','Бесплатно','20 000 ₽','3 000 ₽','По запросу'][i]});if(!reduced){const table=$('#fees ul');table?.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}
 }));
 
 // Accessible mobile navigation, kept behind the template's existing menu button.
@@ -69,9 +71,9 @@ function showDetail(title,text,label='Подробнее',contact=true){
 }
 details.addEventListener('click',e=>{if(e.target===details){const r=details.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)details.close()}});
 const services=[
- ['Психологическое консультирование',['Встречи для взрослых, которые хотят лучше понимать свои эмоции, привычные реакции на стресс и отношения с собой. Основной подход — когнитивно-поведенческий.','Вместе исследуем связь ситуации, мыслей, чувств и поведения. Будем искать посильные шаги и навыки, которые можно пробовать между встречами. Актуальные условия обсудим перед записью.']],
+ ['Психологическое консультирование',['Встречи для взрослых, которые хотят лучше понимать свои эмоции, привычные реакции на стресс и отношения с собой. Основной подход — когнитивно-поведенческий.','Вместе исследуем связь ситуации, мыслей, чувств и поведения. Будем искать посильные шаги и навыки, которые можно пробовать между встречами. Стоимость одной встречи — 3 000 ₽. Пакет из 10 встреч — 20 000 ₽.']],
  ['Коучинг',['Пространство, чтобы прояснить важную для вас цель, разобраться в препятствиях и выбрать следующие шаги.','Работа строится вокруг вашего запроса и решений, которые подходят вашей жизни. В начале обсудим вашу цель и выберем удобный формат работы.']],
- ['Работа с людьми с СДВГ',['На консультации можно обсудить повседневные трудности, перегрузку и способы поддержки себя. Екатерина работает с этой аудиторией.','Конкретные темы и формат определим после знакомства. Это психологическая поддержка; медицинская диагностика и назначение лечения в этот формат не входят.']],
+ ['Работа с людьми с СДВГ',['На консультации можно обсудить повседневные трудности, перегрузку и способы поддержки себя. Екатерина работает с этой аудиторией.','Конкретные темы и формат определим после знакомства. Стоимость встречи — 3 000 ₽. Это психологическая поддержка; медицинская диагностика и назначение лечения в этот формат не входят.']],
  ['Первая встреча — бесплатно',['Познакомимся, обсудим ваш запрос и ожидания. Я расскажу о своём подходе и отвечу на вопросы.','Не нужно заранее готовить подробный рассказ. Можно начать с того, что сейчас беспокоит, или с ощущения, которое пока сложно описать. Первая встреча — бесплатно. Длительность и удобное время согласуем до записи.']]
 ];
 $$('#services [data-framer-name="Service Card"]').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();showDetail(...services[i],'Формат работы')}));
@@ -93,7 +95,7 @@ $$('#education a').filter(a=>a.querySelector('h3')).forEach(a=>{
    details.classList.add('certificate-dialog');
    const image=document.createElement('img');image.src=certificate;image.alt=$('img',a).alt;image.className='certificate-full';details.append(image);
   }else{
-   showDetail($('h3',a).textContent,['Регулярная супервизия и личная терапия — часть моей профессиональной практики.'],'Профессиональная поддержка',false);
+   showDetail($('h3',a).textContent,['Регулярные супервизии и личная терапия — часть моей профессиональной практики. Более 100 часов.'],'Профессиональная поддержка',false);
   }
  });
 });
