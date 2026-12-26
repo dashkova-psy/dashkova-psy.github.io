@@ -53,11 +53,11 @@ footer [data-framer-name="Footer Bottom"]{height:auto!important;min-height:0!imp
 
 /* Portrait overlap: rock portrait behind, shifted left; window portrait in front. */
 #story [data-framer-name="Photo Back"]{z-index:0}
-#story [data-framer-name="Photo Front"]{z-index:1;width:46%!important}
-#story [data-framer-name="Photo Back"] [data-framer-name="Photo"]{transform:translate(-8%,-3%) scale(1.16)!important}
+#story [data-framer-name="Photo Front"]{z-index:1}
+#story [data-framer-name="Photo Back"] [data-framer-name="Photo"]{transform:translate(-10%,-6%) scale(1.2)!important}
 #story [data-framer-name="Photo Back"] img{object-position:50% 65%!important}
 #story [data-framer-name="Photo Front"] img{object-position:38% 50%!important}
-@media(max-width:809px){#story [data-framer-name="Photo Pair"]{height:430px!important}#story [data-framer-name="Photo Back"]{width:70%!important;height:320px!important}#story [data-framer-name="Photo Front"]{width:48%!important;height:280px!important;top:150px!important}}
+
 #principles [data-framer-name="Word Card"]{gap:24px!important}
 #fees [data-fee-row] .fee-period{font:400 12px/1.4 Inter,Arial,sans-serif;display:block;margin-top:3px}
 #fees [data-fee-row]>span:last-child{height:auto!important;min-width:0!important;overflow:visible!important}
