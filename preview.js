@@ -60,7 +60,7 @@ $$('[data-framer-name="Menu Button"]').forEach(b=>{b.setAttribute('aria-label','
 
 const details=document.createElement('dialog');details.className='preview-dialog';details.setAttribute('aria-labelledby','detail-title');document.body.append(details);
 function showDetail(title,text,label='Подробнее',contact=true){
- details.replaceChildren();const close=document.createElement('button');close.className='close';close.setAttribute('aria-label','Закрыть');close.textContent='×';close.addEventListener('click',()=>details.close());details.append(close);
+ details.classList.remove('certificate-dialog');details.replaceChildren();const close=document.createElement('button');close.className='close';close.setAttribute('aria-label','Закрыть');close.textContent='×';close.addEventListener('click',()=>details.close());details.append(close);
  const eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent=label;details.append(eyebrow);
  const h=document.createElement('h2');h.id='detail-title';h.textContent=title;details.append(h);
  text.forEach(t=>{const p=document.createElement('p');p.textContent=t;details.append(p)});
@@ -81,7 +81,20 @@ const articles=[
  ['Внутренний критик: как начать его замечать',['Иногда внутренний комментарий звучит так привычно, что воспринимается как факт: «я опять не справилась», «другие могут лучше». Для начала можно заметить саму фразу и то, какие чувства она вызывает.','На консультации есть место, чтобы исследовать такие реакции, их контекст и способы более бережного разговора с собой. Здесь пока короткий черновик будущей авторской заметки.']]
 ];
 $$('#journal a').filter(a=>a.querySelector('h3')).forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();showDetail(...articles[i],'Черновик заметки',false)}));
-$$('#education a').filter(a=>a.querySelector('h3')).forEach(a=>{a.href='#education';a.addEventListener('click',e=>{e.preventDefault();showDetail($('h3',a).textContent,['Сведения перенесены из рабочих материалов в Notion. Перед публичной версией нужно сверить названия программ с документами.','Фотографии на карточках временные и взяты из выбранного шаблона. Они не являются фотографиями преподавателей или представителей учебных заведений.'],'Образование · для сверки',false)})});
+$$('#education a').filter(a=>a.querySelector('h3')).forEach(a=>{
+ const certificate=a.dataset.certificateSrc;
+ if(!certificate)a.href='#education';
+ a.addEventListener('click',e=>{
+  e.preventDefault();
+  if(certificate){
+   showDetail($('h3',a).textContent,[],'Образование',false);
+   details.classList.add('certificate-dialog');
+   const image=document.createElement('img');image.src=certificate;image.alt=$('img',a).alt;image.className='certificate-full';details.append(image);
+  }else{
+   showDetail($('h3',a).textContent,['Регулярная супервизия и личная терапия — часть моей профессиональной практики.'],'Профессиональная поддержка',false);
+  }
+ });
+});
 // No audio or video is needed for this photo-only review.
 $$('audio,video').forEach(el=>el.remove());
 })();
