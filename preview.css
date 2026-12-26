@@ -49,3 +49,9 @@ footer [data-framer-name="Footer Bottom"]{height:auto!important;min-height:0!imp
 #first-session [data-framer-name="Header"]>div{width:100%!important;min-width:0!important;max-width:100%!important}
 #first-session [data-framer-name="Title"]>div{max-width:100%!important;min-width:0!important}
 @media(max-width:1199px){#first-session [data-framer-name="Header"]{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}}
+
+/* Owner photographs: window behind, rocks in front with a higher portrait framing. */
+#story [data-framer-name="Photo Back"]{z-index:0}
+#story [data-framer-name="Photo Front"]{z-index:1}
+#story [data-framer-name="Photo Back"] img{object-position:50% 50%!important}
+#story [data-framer-name="Photo Front"] img{object-position:50% 65%!important}
